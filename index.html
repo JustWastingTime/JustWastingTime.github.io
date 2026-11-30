@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustWastingTime</title>
+<meta name="description" content="Games and Umamusume community tools by JustWastingTime.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1412;
+    --bg-2: #161d1a;
+    --card: #1b2420;
+    --line: #2a3631;
+    --ink: #eef3ea;
+    --muted: #93a39a;
+    --turf: #5fe08f;
+    --gold: #f4c95d;
+    --pink: #ff8fb1;
+    --radius: 14px;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.04) calc(12.5% - 1px) 12.5%),
+      radial-gradient(1200px 400px at 80% -10%, rgba(95,224,143,.14), transparent 60%),
+      var(--bg);
+  }
+  .hero .wrap { padding-top: 72px; padding-bottom: 64px; position: relative; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--turf);
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 96px);
+    line-height: .95;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    margin: 14px 0 18px;
+  }
+  h1 .tick { color: var(--turf); }
+  .lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 560px; margin: 0; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px;
+    padding: 9px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg-2);
+    text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .pill:hover { border-color: var(--turf); transform: translateY(-1px); }
+  .pill svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* little runner on the finish line */
+  .finish {
+    position: absolute; right: 24px; bottom: 0; top: 0; width: 22px;
+    background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 11px 11px;
+    opacity: .12;
+  }
+
+  /* ---------- sections ---------- */
+  nav.jump {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(15,20,18,.85); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.jump .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
+  nav.jump a { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  nav.jump a:hover { color: var(--turf); }
+
+  section { padding: 64px 0 8px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+  .sec-head .lane {
+    font-family: var(--mono); font-size: 12px; color: var(--bg);
+    background: var(--turf); padding: 3px 8px; border-radius: 6px; font-weight: 600;
+  }
+  .sec-head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.02em; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card {
+    position: relative;
+    display: flex; flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: #3c4d45; transform: translateY(-2px); }
+  .card .emoji { font-size: 26px; line-height: 1; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; flex: 1; }
+  .card .meta { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    padding: 6px 11px; border-radius: 8px; text-decoration: none;
+    border: 1px solid var(--line); background: var(--bg-2);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .links a.primary { background: var(--turf); color: #0b130e; border-color: var(--turf); }
+  .links a:hover { border-color: var(--turf); }
+  .links a.primary:hover { background: #7cefa7; }
+
+  .badge {
+    position: absolute; top: 18px; right: 18px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 6px;
+  }
+  .badge.steam { background: rgba(244,201,93,.15); color: var(--gold); }
+  .badge.itch  { background: rgba(255,143,177,.14); color: var(--pink); }
+  .badge.wip   { background: rgba(255,255,255,.07); color: var(--muted); }
+
+  .card.secret { border-style: dashed; }
+  .card.secret h3 { filter: blur(0.2px); }
+  .redacted { background: var(--line); color: transparent; border-radius: 3px; user-select: none; }
+
+  .card.small { padding: 18px; }
+  .card.small h3 { font-size: 18px; }
+
+  .status { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--turf); text-decoration: none; }
+
+  @media (max-width: 560px) {
+    .hero .wrap { padding-top: 48px; padding-bottom: 44px; }
+    .finish { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="finish" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tag">// games &amp; uma tools</div>
+    <h1>JustWasting<br>Time<span class="tick">.</span></h1>
+    <p class="lede">I make small games and build tools, bots and sites for the Umamusume community. Everything I've made is linked below.</p>
+    <div class="hero-links">
+      <a class="pill" href="https://github.com/JustWastingTime">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="pill" href="https://justwastingtime.itch.io">🎮 itch.io</a>
+      <a class="pill" href="https://store.steampowered.com/app/3762300/">🐟 Steam</a>
+      <a class="pill" href="https://discord.gg/5BW4gSUVSz">💬 TazunaBot Discord</a>
+      <a class="pill" href="https://ko-fi.com/K3K5C7U3C">☕ Ko-fi</a>
+    </div>
+  </div>
+</header>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#games">01 Games</a>
+    <a href="#projects">02 Projects</a>
+    <a href="#small">03 Smaller projects</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= GAMES ================= -->
+  <section id="games">
+    <div class="sec-head">
+      <span class="lane">LANE 01</span>
+      <h2>Games</h2>
+      <p>Things you can actually play.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="badge steam">Steam</span>
+        <div class="emoji">🐟</div>
+        <h3>Bottom Dwellers</h3>
+        <p>A cozy little aquarium that sits at the bottom of your screen. Collect and raise fish, find shrimp, and decorate your tank while you work or play.</p>
+        <div class="links">
+          <a class="primary" href="https://store.steampowered.com/app/3762300/">View on Steam</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge itch">itch.io</span>
+        <div class="emoji">🏇</div>
+        <h3>Uma Survivors</h3>
+        <p>A survivors-like starring umas, with weapons, equipment, skills and evolutions to build around.</p>
+        <div class="links">
+          <a class="primary" href="https://justwastingtime.itch.io">Play on itch</a>
+          <a href="https://justwastingtime.github.io/UmaSurvivors-Wiki/">Wiki</a>
+        </div>
+      </article>
+
+      <article class="card secret">
+        <span class="badge wip">WIP</span>
+        <div class="emoji">🪐</div>
+        <h3>Spacing Out</h3>
+        <p>Still under wraps. <span class="redacted">something about space, probably</span> More soon.</p>
+        <div class="links">
+          <a href="https://justwastingtime.itch.io">Follow on itch for updates</a>
+        </div>
+      </article>
+    </div>
+    <p class="status" style="margin-top:16px">There are more jam games and experiments on <a href="https://justwastingtime.itch.io" style="color:var(--turf)">my itch.io page</a>.</p>
+  </section>
+
+  <!-- ================= MAJOR PROJECTS ================= -->
+  <section id="projects">
+    <div class="sec-head">
+      <span class="lane">LANE 02</span>
+      <h2>Projects</h2>
+      <p>Bots, dashboards and sites for the uma community.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="emoji">🤖</div>
+        <div class="meta">Discord bot</div>
+        <h3>TazunaBot</h3>
+        <p>Look up umas, skills, support cards, races, Champion's Meetings and epithets without leaving Discord.</p>
+        <div class="links">
+          <a class="primary" href="https://discord.gg/5BW4gSUVSz">Join Discord</a>
+          <a href="https://github.com/JustWastingTime/TazunaDiscordBot">Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">📊</div>
+        <div class="meta">Club dashboard</div>
+        <h3>Dust Bunny Dashboard</h3>
+        <p>Performance charts, member lists, applications and tournament picks for the Dust, Dirt, Damp and Dusk Bunny clubs.</p>
+        <div class="links">
+          <a href="https://github.com/JustWastingTime/DustBunnyDashboard">Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🗂️</div>
+        <div class="meta">Tournament tool</div>
+        <h3>Club Clash Picker</h3>
+        <p>Plan club clash rosters by lane. Players claim the umas they're running, duplicates are locked, and you share the whole board as one link.</p>
+        <div class="links">
+          <a class="primary" href="https://justwastingtime.github.io/Club-Clash-Picker/">Open site</a>
+          <a href="https://github.com/JustWastingTime/Club-Clash-Picker">Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🏆</div>
+        <div class="meta">Tracker</div>
+        <h3>Trophy Tracker</h3>
+        <p>Upload your trophy data, pick an uma, and see which graded races you still need for the Completionist title.</p>
+        <div class="links">
+          <a class="primary" href="https://justwastingtime.github.io/TrophyTracker/">Open site</a>
+          <a href="https://github.com/JustWastingTime/TrophyTracker">Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">📖</div>
+        <div class="meta">Wiki</div>
+        <h3>Uma Survivors Wiki</h3>
+        <p>Umas, weapons, equipment, skills and evolutions for Uma Survivors, read from the game's own data.</p>
+        <div class="links">
+          <a class="primary" href="https://justwastingtime.github.io/UmaSurvivors-Wiki/">Open wiki</a>
+          <a href="https://github.com/JustWastingTime/UmaSurvivors-Wiki">Repo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SMALL PROJECTS ================= -->
+  <section id="small">
+    <div class="sec-head">
+      <span class="lane">LANE 03</span>
+      <h2>Smaller projects</h2>
+      <p>Side tools and one-off builds.</p>
+    </div>
+    <div class="grid">
+      <article class="card small">
+        <div class="emoji">🧰</div>
+        <h3>TazunaTools</h3>
+        <p>A utility kit for TazunaBot work: condition converter, event formatter, image cropper, wheelspin and skill visualizer.</p>
+        <div class="links">
+          <a class="primary" href="https://justwastingtime.github.io/TazunaTools/">Open tools</a>
+          <a href="https://github.com/JustWastingTime/TazunaTools">Repo</a>
+        </div>
+      </article>
+
+      <article class="card small">
+        <div class="emoji">🐰</div>
+        <h3>Bunny Invitational 2</h3>
+        <p>A tournament site with live scores, a staff desk and an OBS overlay for streaming.</p>
+        <div class="links">
+          <a href="https://github.com/JustWastingTime/Bunny-Invitational-2">Repo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Made by JustWastingTime.</span>
+    <span><a href="https://github.com/JustWastingTime">github.com/JustWastingTime</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
